@@ -46,20 +46,6 @@ const app = new App({
         }
     })
 
-    app.message(/jolly/i, async ({ message, say }) => {
-        if (
-            message.subtype === undefined ||
-            message.subtype === 'bot_message' ||
-            message.subtype === 'message_changed' ||
-            message.subtype === 'thread_broadcast'
-        ) {
-            if ('user' in message && message.user === CAT_USER_ID) {
-                await say(`Join #advent`);
-            } else {
-                await say(`Make cookies for me,i love cookies`);
-            }
-        }
-    });  
     
     app.message('', async ({ message, say }) => {
         if (
